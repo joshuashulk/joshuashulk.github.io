@@ -5,17 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Travel — Joshua Shulk</title>
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
 body { font-family: Georgia, serif; background: #0b1a2a; color: #e0e0e0; max-width: 760px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; }
 h1 { color: #fff; }
 h2 { color: #fff; border-bottom: 1px solid #333; padding-bottom: 6px; margin-top: 48px; }
 a { color: #4fc3f7; }
 img { max-width: 100%; border-radius: 8px; margin: 16px 0; }
+#map { height: 400px; margin: 20px 0; border-radius: 8px; }
 </style>
 </head>
 <body>
 <p><a href="index.html">← Back</a></p>
 <h1>Travel</h1>
+
+<div id="map"></div>
+<script>
+const map = L.map('map').setView([35, -90], 3);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '© OpenStreetMap'
+}).addTo(map);
+
+const places = [
+  [27.267, -82.546, "Sarasota / Siesta Key, FL"],
+  [41.661, -91.530, "Iowa Hawkeyes game"],
+  [17.074, -61.817, "Antigua (honeymoon)"],
+  [36.516, -82.257, "Bristol Motor Speedway"],
+  [35.907, -75.624, "Nags Head, NC"],
+  [33.749, -84.388, "Atlanta"],
+  [42.331, -83.046, "Detroit"],
+  [43.089, -79.084, "Niagara Falls"],
+  [28.538, -81.379, "Orlando"],
+  [43.653, -79.383, "Toronto"],
+  [33.612, -78.994, "Turtle Beach, SC"],
+  [36.162, -86.781, "Nashville, TN"],
+  [35.714, -83.510, "Gatlinburg, TN"],
+  [35.227, -80.843, "Charlotte"],
+  [36.148, -80.267, "Welcome, NC"],
+  [41.512, -82.937, "Port Clinton, Lake Erie"],
+  [39.768, -86.158, "Indianapolis"],
+  [33.448, -112.074, "Phoenix, AZ"],
+  [20.423, -86.922, "Cozumel, Mexico"]
+];
+
+places.forEach(p => L.marker([p[0], p[1]]).addTo(map).bindPopup(p[2]));
+</script>
 
 <h2>Sarasota, Florida</h2>
 <p>Sunset on Siesta Key Beach — December 2026.</p>
