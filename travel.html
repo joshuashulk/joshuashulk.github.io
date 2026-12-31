@@ -46,7 +46,10 @@ const places = [
   [41.512, -82.937, "Port Clinton, Lake Erie"],
   [39.768, -86.158, "Indianapolis"],
   [33.448, -112.074, "Phoenix, AZ"],
-  [20.423, -86.922, "Cozumel, Mexico"]
+  [20.423, -86.922, "Cozumel, Mexico"],
+  [43.038, -87.907, "Milwaukee"],
+  [42.815, -89.635, "New Glarus"],
+  [38.252, -85.759, "Louisville, Kentucky"]
 ];
 
 places.forEach(p => L.marker([p[0], p[1]]).addTo(map).bindPopup(p[2]));
